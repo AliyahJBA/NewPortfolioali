@@ -1,0 +1,1057 @@
+:root{
+    --bg:#f5f1fc;
+    --ink:#2e2342;
+    --soft:#675a7e;
+    --accent:#7450b8;
+    --tint:#e6dcf7;
+    --lightest:#ece4fa;
+
+    /* PAGE BACKGROUND: this picture covers the WHOLE page behind every section,
+       and stays in place while you scroll. */
+    --img-all:url("");
+
+    /* OPTIONAL per-page pictures. Leave as none to use the page background above.
+       To give one page its own picture, change none to url("images/your-picture.jpg"). */
+    --img-home:none;
+    --img-about:none;
+    --img-projects:none;
+    --img-contact:none;
+    /* A soft layer over the pictures so the text stays easy to read.
+       Try rgba(255,255,255,.55). The last number is the strength (0 to 1). */
+    --veil:rgba(255,255,255,0);
+
+    color-scheme:light;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+html{
+    scroll-padding-top:env(safe-area-inset-top,0px)
+}
+
+body{
+    margin:0;
+    background:linear-gradient(var(--veil),var(--veil)),var(--img-all) center/cover no-repeat fixed var(--bg);
+    color:var(--ink);
+    font:17px/1.65 Figtree,system-ui,sans-serif;
+    overflow-x:clip
+}
+
+main{
+    max-width:1292px;
+    margin:auto;
+    padding:0 24px
+}
+
+h1,h2,h3{
+    font-family:Fraunces,Georgia,serif;
+    line-height:1.2;
+    margin:0
+}
+
+h1{
+    font-size:clamp(2.6rem,9vw,4rem)
+}
+
+h2{
+    font-size:2.6rem;
+    margin:64px 0 8px
+}
+
+h3{
+    font-size:1.15rem
+}
+
+a{
+    color:var(--accent);
+    text-underline-offset:4px
+}
+
+nav{
+    display:flex;
+    gap:4px;
+    width:max-content;
+    max-width:100%;
+    margin:0 auto;
+    padding:5px;
+    font-size:.9rem;
+    pointer-events:auto;
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    box-shadow:0 10px 30px rgba(116,80,184,.16),0 2px 6px rgba(46,35,66,.06)
+}
+
+nav a{
+    position:relative;
+    isolation:isolate;
+    padding:6px 18px;
+    color:var(--ink);
+    text-decoration:none;
+    border-radius:999px
+}
+
+/* Soft gradient glow behind the current link */
+nav a::before{
+    content:"";
+    position:absolute;
+    inset:-2px -6px;
+    z-index:-1;
+    border-radius:999px;
+    background:
+        radial-gradient(60% 100% at 28% 50%,rgba(150,115,225,.55),transparent 72%),
+        radial-gradient(60% 100% at 78% 50%,rgba(255,185,165,.5),transparent 72%);
+    filter:blur(9px);
+    opacity:0;
+    transition:opacity .35s ease
+}
+
+nav a:hover::before{
+    opacity:.55
+}
+
+nav a[aria-current]::before{
+    opacity:1
+}
+
+nav a:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px
+}
+
+@media (max-width:480px){
+    nav a{
+        padding:6px 11px;
+        font-size:.88rem
+    }
+}
+
+section[hidden]{
+    display:none
+}
+
+h2{
+    margin-top:124px!important
+}
+
+.photo{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    background:var(--tint);
+    border:6px solid #fff;
+    display:grid;
+    place-items:center;
+    color:var(--soft);
+    margin:0 0 24px;
+    object-fit:cover;
+    box-sizing:border-box
+}
+
+.bar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:5;
+    padding:10px 16px 0;
+    pointer-events:none
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    align-items:center;
+    align-content:center;
+    justify-items:start;
+    min-height:60vh;
+    padding:79px 76px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(38% 70% at 74% 58%,rgba(160,135,230,.38),transparent 72%),
+        radial-gradient(28% 50% at 94% 14%,rgba(255,200,185,.28),transparent 70%),
+        radial-gradient(30% 60% at 8% 100%,rgba(190,170,240,.22),transparent 70%),
+        linear-gradient(135deg,#fdfcff,#f2edfb);
+    border:1px solid var(--tint);
+    border-radius:24px;
+    box-shadow:0 20px 50px rgba(223, 70, 103, 0.634),0 6px 14px rgb(255, 255, 255)
+}
+
+/* Long thin wavy lines sweeping down the right, like the reference */
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' fill='none' stroke='%237450b8' stroke-opacity='.3' stroke-width='1.2'%3E%3Cpath stroke-opacity='0.2' d='M510 -20C370 110 370 240 460 340S550 470 470 520'/%3E%3Cpath stroke-opacity='0.38' d='M600 -20C460 110 460 240 550 340S640 470 560 520'/%3E%3Cpath stroke-opacity='0.3' d='M690 -20C550 110 550 240 640 340S730 470 650 520'/%3E%3Cpath stroke-opacity='0.2' d='M780 -20C640 110 640 240 730 340S820 470 740 520'/%3E%3C/svg%3E") right center/auto 100% no-repeat
+}
+
+.hero>*{
+    position:relative;
+    z-index:1
+}
+
+.about{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:48px;
+    align-items:center
+}
+
+.about-text{
+    max-width:860px
+}
+
+/* ===== About: wide layout with icon cards and a framed photo ===== */
+#about{
+    --a-ink:var(--ink);
+    --a-soft:var(--soft);
+    --a-faint:#8a7fa6;
+    --a-accent:var(--accent);
+    --a-line:var(--tint);
+    --a-card:rgba(255,255,255,.82);
+    color:var(--a-ink)
+}
+
+.about-panel{
+    position:relative;
+    width:100%;
+    padding:16px 0 24px
+}
+
+.about-panel .mark{
+    display:block;
+    margin:0 0 24px;
+    font:600 clamp(2.6rem,8vw,5.6rem)/1 Fraunces,Georgia,serif;
+    letter-spacing:.01em;
+    color:var(--accent);
+    opacity:.85;
+    user-select:none
+}
+
+.about{
+    position:relative;
+    z-index:1
+}
+
+.sys{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+    padding:3px 12px;
+    font:600 .7rem/1.6 Figtree,sans-serif;
+    letter-spacing:.1em;
+    color:var(--a-accent);
+    background:rgba(255,255,255,.7);
+    border:1px solid var(--a-line);
+    border-radius:99px
+}
+
+.sys::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--a-accent);
+    box-shadow:0 0 8px var(--a-accent)
+}
+
+.about-text h2{
+    font-size:2.3rem
+}
+
+.about-text h3{
+    font-size:1rem;
+    margin:0 0 12px
+}
+
+.about-text p{
+    color:var(--a-soft)
+}
+
+.about .kicker{
+    margin:2px 0 10px;
+    font-size:.76rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--a-accent)
+}
+
+.facts{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin:22px 0 26px
+}
+
+.fact{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+    padding:14px 18px;
+    background:var(--a-card);
+    border:1px solid var(--a-line);
+    border-radius:16px;
+    box-shadow:0 8px 24px rgba(116,80,184,.12);
+    line-height:1.35
+}
+
+.fact small{
+    display:block;
+    font-size:.66rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--a-accent)
+}
+
+.fact strong{
+    display:block;
+    font:600 1rem Figtree,sans-serif;
+    color:var(--a-ink)
+}
+
+.fact .sub{
+    display:block;
+    font-size:.8rem;
+    color:var(--a-faint)
+}
+
+.ico{
+    flex:none;
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    color:#fff
+}
+
+.ico svg{
+    width:20px;
+    height:20px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round
+}
+
+.fact .ico{
+    color:var(--accent);
+    background:var(--lightest);
+    border:1px solid var(--a-line)
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    margin:0;
+    padding:0
+}
+
+.skills li{
+    display:flex;
+    align-items:center;
+    gap:43px;
+    min-width:0;
+    padding:12px 16px;
+    background:var(--a-card);
+    border:1px solid var(--a-line);
+    border-radius:45px
+}
+
+.skills .ico{
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    box-shadow:0 6px 16px -4px var(--c1)
+}
+
+.skills strong{
+    display:block;
+    font:600 .95rem/1.2 Figtree,sans-serif;
+    color:var(--a-ink)
+}
+
+.skills small{
+    display:block;
+    font-size:.72rem;
+    color:var(--a-faint)
+}
+
+.sk-c{--c1:#7b5cf0;--c2:#a06cff}
+.sk-java{--c1:#e04fb0;--c2:#b046e0}
+.sk-arduino{--c1:#16b8c8;--c2:#2f9ce0}
+.sk-esp{--c1:#7a4cf0;--c2:#9a5cf5}
+.sk-web{--c1:#ef5a6a;--c2:#e8456b}
+.sk-linux{--c1:#3f6cf0;--c2:#5a8cf5}
+
+/* Tools row (same card style as Skills) */
+.about-text .skills + h3{margin-top:22px}
+.tl-github{--c1:#4a4466;--c2:#7a6fa8}
+.tl-supabase{--c1:#1fb67a;--c2:#3ecf8e}
+.tl-vscode{--c1:#2a7de1;--c2:#4aa8ff}
+
+.portrait{
+    position:relative
+}
+
+.frame{
+    position:relative;
+    width:max-content;
+    max-width:100%;
+    padding:8px;
+    background:rgba(255,255,255,.75);
+    border:1px solid #fff;
+    border-radius:26px;
+    box-shadow:0 18px 40px rgba(116,80,184,.25)
+}
+
+.portrait .photo{
+    display:block;
+    width:280px;
+    height:340px;
+    margin:0;
+    border:0;
+    border-radius:20px;
+    box-shadow:none;
+    background:var(--tint);
+    color:var(--a-soft)
+}
+
+.tag{
+    position:absolute;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    color:var(--a-ink);
+    background:#fff;
+    border:1px solid var(--a-line);
+    border-radius:12px;
+    font-size:.74rem;
+    font-weight:600;
+    line-height:1.3;
+    box-shadow:0 8px 20px rgba(46,35,66,.15)
+}
+
+.tag svg{
+    width:14px;
+    height:14px;
+    flex:none;
+    fill:none;
+    stroke:var(--a-accent);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round
+}
+
+.tag-loc{
+    top:22px;
+    right:-22px
+}
+
+.tag-role{
+    left:-34px;
+    bottom:70px
+}
+
+.tag-live{
+    left:50%;
+    bottom:20px;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:.68rem;
+    letter-spacing:.04em
+}
+
+.tag-live::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--a-accent);
+    box-shadow:0 0 8px var(--a-accent)
+}
+
+@media (max-width:700px){
+    .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:420px){
+    .skills{grid-template-columns:1fr}
+}
+
+.hero h1{
+    align-self:end;
+    transition:color .25s ease;
+    cursor:default
+}
+
+.hero h1 .ch{
+    transition:color .2s ease
+}
+
+.hero h1 .ch:hover{
+    color:var(--accent)
+}
+
+.hero .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:16px;
+    padding:12px 28px;
+    background:var(--tint);
+    color:#000000;
+    font:600 1rem Figtree,sans-serif;
+    text-decoration:none;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(83, 67, 114, 0.922);
+    transition:transform .2s ease,box-shadow .2s ease
+}
+
+.hero .btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgb(215, 194, 255)
+}
+
+.hero .btn:focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:3px
+}
+
+.hero p
+{align-self:start;
+    margin:0;
+    font-size:1.2rem;
+    color:var(--soft)
+}
+
+#contact p{
+    max-width:680px
+}
+
+/* Each section has its own full-width background video:
+   home.mp4, about.mp4, projects.mp4, contact.mp4 (next to index.html) */
+.vid{
+    position:absolute;
+    z-index:-1;
+    top:0;
+    bottom:-221px;
+    left:50%;
+    width:100vw;
+    transform:translateX(-50%);
+    overflow:hidden;
+    pointer-events:none
+}
+
+.vid video{
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+
+/* Fading background pictures for each section.
+   The picture lists and timing are in index.html (search for BG_IMAGES).
+   The --veil color near the top of this file sits on top of them,
+   so raise its number if the text is hard to read on a picture. */
+.bgfade{
+    position:absolute;
+    z-index:-2;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:100vw;
+    transform:translateX(-50%);
+    overflow:hidden;
+    pointer-events:none
+}
+
+.bgslide{
+    position:absolute;
+    inset:0;
+    background:center/cover no-repeat;
+    opacity:0;
+    transition:opacity var(--fade,1.5s) ease-in-out
+}
+
+.bgslide.on{
+    opacity:1
+}
+
+/* BG_MODE "page": one fixed stage behind everything; the layer of the current section fades in */
+#bgstage{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none
+}
+
+#bgstage .bgfade{
+    z-index:auto;
+    inset:0;
+    width:auto;
+    transform:none;
+    opacity:0;
+    transition:opacity var(--fade,1.5s) ease-in-out
+}
+
+#bgstage .bgfade.on{
+    opacity:1
+}
+
+@media (prefers-reduced-motion:reduce){
+    #bgstage .bgfade{transition:none}
+}
+
+/* People who ask their device for less motion get no moving video */
+@media (prefers-reduced-motion:reduce){
+    .vid{display:none}
+}
+
+/* Each page has its own full-width picture BEHIND the boxes */
+main>section{
+    position:relative;
+    isolation:isolate;
+    box-sizing:border-box;
+    padding:231px 0
+}
+
+main>section::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:100vw;
+    transform:translateX(-50%);
+    background:linear-gradient(var(--veil),var(--veil)),var(--pic) center/cover no-repeat
+}
+
+#home{
+    --pic:var(--img-home);
+    padding:141px 40px 88px
+}
+
+#about{--pic:var(--img-about)}
+#projects{--pic:var(--img-projects)}
+#contact{--pic:var(--img-contact)}
+
+main>section h2{
+    margin-top:0!important
+}
+
+@media (max-width:700px){
+    main>section{
+        padding:40px 0
+    }
+    #home{
+        padding:72px 8px 40px
+    }
+    .hero{grid-template-columns:1fr;
+        justify-items:start;
+        min-height:0;
+        padding:32px 24px
+    }
+    .about{
+        grid-template-columns:1fr;
+        gap:24px
+    }
+    .about-panel{
+        padding:76px 4px 24px
+    }
+    .facts{
+        grid-template-columns:1fr
+    }
+    .portrait .photo{
+        width:100%;
+        max-width:260px;
+        height:300px
+    }
+    .tag-loc{
+        right:8px
+    }
+    .tag-role{
+        left:8px
+    }.hero h1{
+        align-self:auto
+    }
+}
+
+.row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin-top:12px
+}
+
+.work{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:2px 14px;
+    align-items:start;
+    padding:12px;
+    background:#fff;
+    border:2px solid var(--tint);
+    border-radius:14px
+}
+
+.work>:not(.thumb){
+    grid-column:2
+}
+
+.work p{
+    margin:0;
+    color:var(--soft);
+    font-size:.92rem;
+    line-height:1.45
+}
+
+.work p:not([hidden]){
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden
+}
+
+.work span{
+    color:var(--accent);
+    font-size:.85rem
+}
+
+ul{
+    display:flex;
+    flex-wrap:wrap
+    ;gap:10px;
+    padding:0;
+    list-style:none
+}
+
+li{
+    background:var(--tint);
+    padding:6px 16px;
+    border-radius:99px
+}
+
+@media (max-width:700px){
+    .row{grid-template-columns:1fr}
+}
+
+@keyframes enter{
+    from{opacity:0;
+        transform:translateX(var(--dx,32px))}to{opacity:1;
+            transform:none}
+        }
+
+.enter{
+    animation:enter .4s ease
+}
+
+@media (prefers-reduced-motion:reduce){
+    .enter{animation:none}
+}
+
+.work{
+    cursor:pointer
+}
+
+.work:hover h3{
+    color:var(--accent)
+}
+
+dialog{
+    box-sizing:border-box;
+    width:min(440px,calc(100% - 32px));
+    border:0;
+    border-radius:18px;
+    padding:28px;
+    background:#fff;
+    color:var(--ink)
+}
+
+dialog::backdrop{
+    background:rgba(46,35,66,.5)
+}
+
+dialog button{
+    font:600 1rem Figtree,sans-serif;
+    background:var(--accent);
+    color:#fff;
+    border:0;
+    border-radius:99px;
+    padding:8px 22px;
+    cursor:pointer
+}
+
+.thumb{
+    grid-row:1/4;
+    width:96px;
+    aspect-ratio:1;
+    background:var(--tint);
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    font-size:.75rem;
+    line-height:1.2;
+    color:var(--soft);
+    overflow:hidden
+}
+
+.thumb img,.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+
+dialog{
+    width:min(820px,calc(100% - 32px))
+}
+
+.pop{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:24px;
+    margin-bottom:18px
+}
+
+.pop>div{
+    min-width:0
+}
+
+.slides{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    border-radius:14px;
+    scrollbar-width:none
+}
+
+.slide{
+    flex:0 0 100%;
+    scroll-snap-align:start;
+    aspect-ratio:4/3;
+    background:var(--tint);
+    display:grid;
+    place-items:center;
+    color:var(--soft);
+    overflow:hidden
+}
+
+.slide img{
+    object-fit:contain
+}
+
+.arrows{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px
+}
+
+@media (max-width:600px){
+    .pop{grid-template-columns:1fr}
+}
+
+/* One-page layout: nav slides down to each section */
+@media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+}
+
+main>section{
+    scroll-margin-top:0
+}
+
+/* Every section is the same height as Home:
+   Home = 141px top + hero (60vh + 160px padding/border) + 88px bottom.
+   About, Projects and Contact use that same height and center their content. */
+@media (min-width:701px){
+    main>section{
+        min-height:calc(60vh + 389px)
+    }
+    main>section:not(#home){
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        padding:40px 0
+    }
+    /* About starts near the top (just under the nav) instead of being centered,
+       so the extra Tools row fits without pushing the heading down */
+    #about{
+        justify-content:flex-start;
+        padding-top:72px
+    }
+}
+
+/* ===== Projects: split list + spotlight ===== */
+.split,.cpanel{
+    padding:20px;
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border:1px solid #fff;
+    border-radius:24px;
+    box-shadow:0 20px 50px rgba(116,80,184,.18)
+}
+.split{
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+    margin-top:16px
+}
+.split .row{grid-template-columns:1fr;margin:0}
+.split .thumb{display:none}
+.split .work{
+    position:relative;
+    grid-template-columns:48px 1fr;
+    padding:14px 120px 14px 16px;
+    transition:border-color .2s ease,background .2s ease
+}
+.split .work>.num{
+    grid-column:1;
+    grid-row:1/5;
+    font:600 1.7rem/1.2 Fraunces,Georgia,serif;
+    color:var(--soft)
+}
+.split .work>.stat{
+    position:absolute;
+    grid-column:auto;
+    top:12px;
+    right:12px;
+    padding:2px 10px;
+    font:600 .72rem Figtree,sans-serif;
+    font-style:normal;
+    color:var(--accent);
+    background:var(--tint);
+    border-radius:99px
+}
+.work.on{border-color:var(--accent);background:var(--lightest)}
+.work:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.spot{
+    position:sticky;
+    top:76px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:16px;
+    background:#fff;
+    border:1px solid var(--tint);
+    border-radius:18px
+}
+.spot-title{font:600 .95rem Fraunces,Georgia,serif}
+.spot span{color:var(--accent);font-size:.85rem}
+.spot p{margin:0;color:var(--soft);font-size:.92rem;line-height:1.5}
+.pimg{
+    aspect-ratio:16/10;
+    display:grid;
+    place-items:center;
+    background:var(--tint);
+    border-radius:12px;
+    color:var(--soft);
+    font-size:.85rem;
+    overflow:hidden
+}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.spot{cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
+.spot:hover{border-color:var(--accent);box-shadow:0 10px 28px rgba(116,80,184,.2)}
+.spot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Clickable link box inside the spotlight */
+.spot-link{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:6px;
+    padding:12px 14px;
+    color:var(--ink);
+    text-decoration:none;
+    background:var(--lightest);
+    border:1px solid var(--accent);
+    border-radius:12px;
+    transition:background .2s ease,transform .2s ease
+}
+.spot-link[hidden]{display:none}
+.spot-link:hover{background:var(--tint);transform:translateY(-1px)}
+.spot-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.spot-link svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spot .spot-link span{display:flex;flex-direction:column;min-width:0;color:var(--ink);font-size:.9rem;line-height:1.3}
+.spot-link small{color:var(--soft);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spot-hint{margin-top:2px;color:var(--soft);font-size:.78rem;text-align:center}
+
+/* ===== Contact: link cards ===== */
+.cpanel{padding:28px}
+#contact .sub{margin:0 0 22px;color:var(--soft);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ccard{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+    padding:20px 18px;
+    color:#2b2a45;
+    text-decoration:none;
+    background:#fcfaf4;
+    border:2px solid #2b2a45;
+    border-radius:6px 18px 8px 20px;
+    box-shadow:5px 6px 0 #2b2a45;
+    transform:rotate(-.7deg);
+    transition:transform .2s ease,box-shadow .2s ease
+}
+.ccard:nth-child(even){transform:rotate(.7deg)}
+.ccard:hover{transform:translateY(-3px);box-shadow:7px 9px 0 #2b2a45}
+.ccard{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+/* Push-button effect: the card sinks into its shadow while pressed */
+.ccard:active{transform:translate(5px,6px);box-shadow:0 0 0 #2b2a45;transition-duration:.05s}
+.ccard:focus-visible{outline:3px solid var(--accent);outline-offset:8px}
+.logo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;overflow:hidden;color:#fff}
+.logo svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig .logo{background:radial-gradient(circle at 25% 105%,#fdc64b 0,#f4523b 25%,#d6249f 50%,#4f5bd5 95%)}
+.fb .logo{background:#1877f2}
+.gh .logo{background:#24292f}
+.em .logo{background:linear-gradient(135deg,#7450b8,#a06cff)}
+.fb .logo svg,.gh .logo svg{fill:currentColor;stroke:none}
+.fb .logo svg{width:52px;height:52px}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.who b{font:400 1.3rem 'Gochi Hand',cursive}
+.who small{font:400 .9rem 'Patrick Hand',cursive;color:#55506e;overflow-wrap:anywhere}
+.go{flex:none;width:22px;height:22px;fill:none;stroke:#55506e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#contact .avail{max-width:none;margin:26px 0 0;text-align:center;font-size:.88rem;font-weight:600}
+
+@media (max-width:1100px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:700px){
+    .split{grid-template-columns:1fr;padding:12px}
+    .spot{position:static}
+    .split .work{padding:40px 14px 14px 16px}
+    .cards{grid-template-columns:1fr}
+    .cpanel{padding:20px}
+}
+
+/* ===== Tool logo images (GitHub, Supabase, VS Code) ===== */
+.ico img{
+    width:24px;
+    height:24px;
+    object-fit:contain;
+    display:block
+}
+
+.tools .ico{
+    background:#fff;
+    border:1px solid var(--tint);
+    box-shadow:none
+}
